@@ -34,6 +34,7 @@
   <div class="title">ようこうそ</div>
   <img src="teulogo_ja_201216.png" alt="ロゴ" class="logo">
   <div class="clock" id="clock">--:--:--</div>
+  <button id="voiceBtn" style="margin-top: 20px; padding: 10px 20px; font-size: 1rem; cursor: pointer; border: none; background: #4CAF50; color: white; border-radius: 5px;">🔊 音声を再生</button>
 
   <script>
     function updateClock() {
@@ -46,16 +47,30 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    // ページ読み込み時に「ようこそ」と音声で挨拶
+    // 音声再生関数
     function speakWelcome() {
       if ('speechSynthesis' in window) {
+        // キューをクリアして重複再生を防止
+        speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance('ようこそ');
         utterance.lang = 'ja-JP';
-        utterance.rate = 1;
+        utterance.rate = 1.0;
+        utterance.pitch = 1.0;
+        utterance.volume = 1.0;
         speechSynthesis.speak(utterance);
+        console.log('音声再生開始');
+      } else {
+        console.warn('このブラウザは音声合成をサポートしていません');
       }
     }
-    window.addEventListener('load', speakWelcome);
+
+    // ボタンクリック時に音声再生
+    document.getElementById('voiceBtn').addEventListener('click', speakWelcome);
+
+    // ページロード時に音声再生を試行（ブラウザの自動再生ポリシーの制限がある場合がある）
+    document.addEventListener('DOMContentLoaded', function() {
+      speakWelcome();
+    });
   </script>
 </body>
 </html>
