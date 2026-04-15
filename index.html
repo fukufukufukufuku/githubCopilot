@@ -45,6 +45,17 @@
     }
     updateClock();
     setInterval(updateClock, 1000);
+
+    // ページ読み込み時に「ようこそ」と音声で挨拶
+    function speakWelcome() {
+      if ('speechSynthesis' in window) {
+        const utterance = new SpeechSynthesisUtterance('ようこそ');
+        utterance.lang = 'ja-JP';
+        utterance.rate = 1;
+        speechSynthesis.speak(utterance);
+      }
+    }
+    window.addEventListener('load', speakWelcome);
   </script>
 </body>
 </html>
