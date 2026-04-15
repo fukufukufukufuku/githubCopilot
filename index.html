@@ -3,8 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <title>ようこうそ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      background: #f0f0f7;
+    }
+    .clock {
+      font-size: 4rem;
+      margin: 20px auto;
+      padding: 20px;
+      width: fit-content;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    .title {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+  </style>
 </head>
 <body>
-  <p>ようこうそ</p>
+  <div class="title">ようこうそ</div>
+  <div class="clock" id="clock">--:--:--</div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
 </body>
 </html>
